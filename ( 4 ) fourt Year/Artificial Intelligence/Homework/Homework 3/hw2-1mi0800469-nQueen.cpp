@@ -159,6 +159,7 @@ bool algorithm(){
         while (rows[o_r] + diagonal1[o_d1] + diagonal2[o_d2] == 3);
 
         std::vector<int> best;
+
         for(int i =0;i<n;++i){
 
             if(i == o_r) continue;
