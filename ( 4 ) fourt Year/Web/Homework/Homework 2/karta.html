@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="bg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карта за лоялност – Кафене „Алгоритъм“</title>
+    <!-- Единствената промяна, която може да правите: името на CSS файла -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="form-box">
+        <header class="form-header">
+            <span class="badge">Безплатно</span>
+            <h1 class="form-title">Карта за лоялност</h1>
+            <p class="form-intro">Всяко десето кафе в Кафене „Алгоритъм“ е от нас.</p>
+        </header>
+
+        <form class="form" action="register.php" method="post">
+            <p class="field">
+                <label class="field-label" for="name">Име и фамилия</label>
+                <input class="field-input" id="name" name="name" type="text" autocomplete="name"
+                    placeholder="Иван Петров" required>
+            </p>
+
+            <p class="field">
+                <label class="field-label" for="email">Имейл</label>
+                <input class="field-input" id="email" name="email" type="email" autocomplete="email"
+                    placeholder="ivan@example.com" required>
+            </p>
+
+            <p class="field">
+                <label class="field-label" for="phone">Телефон</label>
+                <input class="field-input" id="phone" name="phone" type="tel" autocomplete="tel"
+                    placeholder="0888 123 456">
+            </p>
+
+            <p class="field">
+                <label class="field-label" for="password">Парола</label>
+                <input class="field-input" id="password" name="password" type="password" autocomplete="new-password"
+                    minlength="8" placeholder="Поне 8 символа" required>
+            </p>
+
+            <p class="field">
+                <label class="field-label" for="password-repeat">Повторете паролата</label>
+                <input class="field-input" id="password-repeat" name="password_repeat" type="password"
+                    autocomplete="new-password" minlength="8" placeholder="Същата парола" required>
+            </p>
+
+            <p class="field">
+                <label class="field-label" for="drink">Любима напитка</label>
+                <select class="field-input" id="drink" name="drink">
+                    <option value="espresso">Еспресо</option>
+                    <option value="cappuccino">Капучино</option>
+                    <option value="latte">Лате</option>
+                    <option value="tea">Чай</option>
+                </select>
+            </p>
+
+            <button class="btn" type="submit">Регистрирай ме</button>
+        </form>
+
+        <footer class="form-footer">
+            <p><small>Вече имате карта? Покажете я на баристата.</small></p>
+        </footer>
+    </main>
+</body>
+
+</html>

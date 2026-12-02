@@ -1,0 +1,101 @@
+/* ФН: 1MI0800469, основен цвят: 469 - 360 = 109 hsl(109 60% 35%) */
+/* ще използваме 33 вместо 35 за да стигнем поне 4.5:1 контраст hsl(109 60% 33%) */
+
+/* светъл цвят: hsl(109 60% 95%) */
+/* тъмен цвят: hsl(109 60% 25%) */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background-color: hsl(109 60% 95%);
+    font-family: sans-serif, Arial, Helvetica;
+}
+
+.form-box {
+    background-color: white;
+    border: 1px solid black;
+    margin: 1rem auto 0 auto;
+    width: 100%;
+    max-width: 30rem;
+}
+
+.form-header {
+    background: linear-gradient(hsl(109 60% 33%), hsl(109 60% 25%));
+    color: white;
+    text-align: center;
+    padding: 1.5rem 1rem 1rem;
+    position: relative;
+}
+
+.form-title {
+    text-transform: uppercase;
+}
+
+.badge {
+    position: absolute;
+    top: -0.5rem;
+    right: 2rem;
+    padding: 0.25rem;
+
+    background-color: hsl(51, 100%, 50%);
+    color: black;
+    font-weight: 600;
+}
+
+.form {
+    padding: 0.5rem;
+}
+
+.field-label {
+    display: block;
+}
+
+.field-input {
+    height: 2rem;
+    width: 100%;
+    margin-top: 0.25rem;
+    padding: 0 0.5rem;
+    border: 3px solid hsl(0 0% 50%);
+}
+
+.field-input::placeholder {
+    color: hsl(0, 0%, 40%);
+}
+
+.field-input:hover {
+    border: 3px solid black
+}
+
+.field-input:focus {
+    border: 3px solid hsl(109 60% 33%);
+}
+
+.btn {
+    font-size: 1rem;
+    padding: 0.5rem;
+    width: 100%;
+    background-color: hsl(109 60% 33%);
+    color: white;
+    border: 3px solid black
+}
+
+.btn:hover {
+    background-color: hsl(109 60% 25%);
+}
+
+.btn:focus-visible {
+    background-color: hsl(109 60% 25%);
+    border: 3px solid hsl(109 60% 33%);
+}
+
+.form-footer {
+    text-align: center;
+    font-size: 0.875rem;
+}
+
+
+.field-input:user-invalid {
+    border: 3px solid hsl(0 100% 50%);
+}
