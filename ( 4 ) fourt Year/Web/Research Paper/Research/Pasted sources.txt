@@ -1,0 +1,13 @@
+[1] https://www.chromium.org/Home/chromium-security/site-isolation
+[2] https://developer.chrome.com/blog/meltdown-spectre
+[3] https://www.chromium.org/developers/design-documents/site-isolation
+[4] https://firefox-source-docs.mozilla.org/dom/ipc/process_model.html
+[5] https://www.chromium.org/developers/design-documents/multi-process-architecture
+[6] https://docs.catchpoint.com/docs/browser-processing-anatomy
+[7] https://chromium.googlesource.com/chromium/src/%2B/main/docs/navigation_concepts.md
+[8] https://chromium.googlesource.com/chromium/src/+/main/docs/navigation.md
+[9] https://web.dev/articles/bfcache#bfcache_basics
+[10] https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work#navigation
+[11] https://browser.engineering/http.html
+[12] https://browser.engineering/security.html
+[13] https://browser.engineering/scheduling.html
