@@ -2,6 +2,7 @@ body {
     background-color: ghostwhite;
 }
 
+
 main {
     border: 1px solid black;
     padding: 1rem;
@@ -10,14 +11,41 @@ main {
     gap: 2rem;
     display: grid;
 
-    width: 60rem;
-    max-width: 60%;
+    width: 100%;
+    max-width: 80rem;
     margin: auto;
 }
 
 header {
     grid-column: 1 / -1;
+    text-align: center;
 }
+
+header p {
+    display: inline-block;
+    margin: 0.25rem;
+    background-color: rgb(230, 230, 230);
+}
+
+article {
+    max-width: 100%;
+    min-width: 0;
+}
+
+
+
+
+
+figure {
+    text-align: center;
+    margin: auto;
+}
+
+figure img {
+    width: 100%;
+    max-width: 45rem;
+}
+
 
 nav {
     position: sticky;
@@ -25,7 +53,44 @@ nav {
     align-self: start;
 }
 
-article {
-    max-width: 100%;
-    min-width: 0;
+/* Mobile layout */
+@media (max-width: 768px) {
+    main {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    nav {
+        position: static;
+    }
+}
+
+nav li {
+    margin-bottom: 0.25rem;
+}
+
+nav li {
+    /* background-color: lightgray; */
+}
+
+nav ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+nav ul ul {
+    padding-left: 1rem;
+}
+
+nav ul ul ul {
+    padding-left: 2rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: black;
+}
+
+nav a:hover {
+    text-decoration: underline;
 }

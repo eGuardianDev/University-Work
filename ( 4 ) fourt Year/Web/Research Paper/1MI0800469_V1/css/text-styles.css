@@ -1,0 +1,7 @@
+#sources li {
+    margin-bottom: 1rem;
+}
+
+#sources li:target {
+    background-color: lightyellow;
+}
