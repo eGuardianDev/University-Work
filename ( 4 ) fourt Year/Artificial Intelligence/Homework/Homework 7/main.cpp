@@ -11,7 +11,7 @@ const int RANDOMIZE_ITERATIONS = 10000;
 const int TEST_PERCENT_SIZE = 20; // %
 
 const int SAMPLES_LAPLASE = 3;
-const float LAMDA = 1.0f;
+const double LAMDA = 1.0f;
 
 bool open_file(const std::string file_name, std::vector<std::string> &result) {
 
@@ -133,8 +133,8 @@ void compute_bayes(const std::vector<std::string> &data,
   // display(democrats);
   overall.count = democrats.count + republicans.count;
 
-  float p_democrat = (float)(democrats.count / (float)(overall.count));
-  float p_republican = (float)republicans.count / (float)(overall.count);
+  double p_democrat = (double)(democrats.count / (double)(overall.count));
+  double p_republican = (double)republicans.count / (double)(overall.count);
 
   int correct_count = 0;
   for (int i = 0; i < testing.size(); ++i) {
@@ -160,33 +160,33 @@ void compute_bayes(const std::vector<std::string> &data,
       }
     }
 
-    float democrat_prod = 1;
-    float republican_prod = 1;
+    double democrat_prod = 0;
+    double republican_prod = 0;
     for (int i = 0; i < VECTOR_SIZE; ++i) {
 
-      float a = democrats.votes[i][testing_vector[i]];
-      float b = republicans.votes[i][testing_vector[i]];
-      // democrat_prod *= ((float)a / democrats.count);
-      democrat_prod *=
-          (((float)a + LAMDA) /
-           ((float)democrats.count + LAMDA * SAMPLES_LAPLASE)); // laplase
-      republican_prod *=
-          (((float)b + LAMDA) /
-           ((float)republicans.count + LAMDA * SAMPLES_LAPLASE)); // laplase
+      double a = democrats.votes[i][testing_vector[i]];
+      double b = republicans.votes[i][testing_vector[i]];
+      // democrat_prod *= ((double)a / democrats.count);
+      democrat_prod +=
+          std::log(((double)a + LAMDA) / ((double)democrats.count +
+                                         LAMDA * SAMPLES_LAPLASE)); // laplase
+      republican_prod +=
+          std::log(((double)b + LAMDA) / ((double)republicans.count +
+                                         LAMDA * SAMPLES_LAPLASE)); // laplase
     }
 
-    democrat_prod *= p_democrat;
-    republican_prod *= p_republican;
+    democrat_prod += std::log(p_democrat);
+    republican_prod += std::log(p_republican);
 
-    float p_x = democrat_prod + republican_prod;
+    // double p_x = democrat_prod + republican_prod;
 
-    democrat_prod /= p_x;
-    republican_prod /= p_x;
+    // democrat_prod /= p_x;
+    // republican_prod /= p_x;
 
     correct_count += (democrat_prod > republican_prod) == real_party;
   }
 
-  std::cout << "Accuracy:" << (float)correct_count / testing.size()
+  std::cout << "Accuracy:" << (double)correct_count / testing.size()
             << std::endl;
 }
 
