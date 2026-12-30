@@ -1,13 +1,17 @@
 
 #include <bits/stdc++.h>
+#include <cmath>
 #include <fstream>
 #include <iostream>
 #include <vector>
 
-const int VECTOR_SIZE = 17; // attributes + party
+const int VECTOR_SIZE = 16; // attributes + party
 const int RANDOMIZE_ITERATIONS = 10000;
 
 const int TEST_PERCENT_SIZE = 20; // %
+
+const int SAMPLES_LAPLASE = 3;
+const float LAMDA = 1.0f;
 
 bool open_file(const std::string file_name, std::vector<std::string> &result) {
 
@@ -42,7 +46,7 @@ inline bool parse_one_sample(std::string input,
     temp.push_back(substr);
   }
 
-  if (temp.size() == VECTOR_SIZE) {
+  if (temp.size() == VECTOR_SIZE + 1) {
     std::swap(temp, data);
   }
   return true;
@@ -56,124 +60,132 @@ void compute_to_vector(std::vector<int> &out,
 }
 
 struct data_found {
-  std::string type;
+  std::string type = "";
   std::vector<std::vector<int>> votes; // attribute -> vote type -> count
-  int count;
+  int count = 0;
 };
+
+void display(data_found structs) {
+
+  std::cout << structs.type << " count: " << structs.count << std::endl;
+
+  for (int i = 0; i < structs.votes.size(); ++i) {
+    std::cout << i << ": ";
+    for (int j = 0; j < structs.votes[i].size(); j++) {
+      std::cout << structs.votes[i][j] << " ";
+    }
+    std::cout << std::endl;
+  }
+}
 
 void compute_bayes(const std::vector<std::string> &data,
                    const std::vector<std::string> &testing) {
+
+  // data storage
+  data_found democrats{
+      "democrat",
+      std::vector<std::vector<int>>(VECTOR_SIZE, std::vector<int>(3, 0)), 0};
+  data_found republicans{
+      "republican",
+      std::vector<std::vector<int>>(VECTOR_SIZE, std::vector<int>(3, 0)), 0};
+  data_found overall{
+      "overall",
+      std::vector<std::vector<int>>(VECTOR_SIZE, std::vector<int>(3, 0)), 0};
+
+  // parse data
   std::vector<std::string> parse;
-
-  int democrat_count = 0;
-  int republican_count = 0;
-
-  data_found democrats;
-  data_found republicans;
-
-  std::vector<int> democrat_vector(VECTOR_SIZE - 1);
-  std::vector<int> overall_vector(VECTOR_SIZE - 1);
   for (auto input : data) {
     parse.clear();
     parse_one_sample(input, parse);
 
     if (parse[0] == "democrat") {
-      ++democrat_count;
-      for (int i = 1; i < (VECTOR_SIZE); ++i) {
-        democrat_vector[i - 1] += (parse[i] == "y" ? 1 : 0);
-        overall_vector[i - 1] += (parse[i] == "y" ? 1 : 0);
+      ++democrats.count;
+      for (int i = 0; i < (VECTOR_SIZE); ++i) {
+        if (parse[i + 1] == "y") {
+          democrats.votes[i][0] += 1;
+          overall.votes[i][0] += 1;
+        } else if (parse[i + 1] == "n") {
+          democrats.votes[i][1] += 1;
+          overall.votes[i][1] += 1;
+        } else if (parse[i + 1] == "?") {
+          democrats.votes[i][2] += 1;
+          overall.votes[i][2] += 1;
+        }
       }
     } else {
-      ++republican_count;
-      for (int i = 1; i < (VECTOR_SIZE); ++i) {
-        overall_vector[i - 1] += (parse[i] == "y" ? 1 : 0);
+      ++republicans.count;
+      for (int i = 0; i < (VECTOR_SIZE); ++i) {
+        if (parse[i + 1] == "y") {
+          republicans.votes[i][0] += 1;
+          overall.votes[i][0] += 1;
+        } else if (parse[i + 1] == "n") {
+          republicans.votes[i][1] += 1;
+          overall.votes[i][1] += 1;
+        } else if (parse[i + 1] == "?") {
+          republicans.votes[i][2] += 1;
+          overall.votes[i][2] += 1;
+        }
       }
     }
-
-    // for (auto a : parse) {
-    //   std::cout << a << " ";
-    // }
-    // std::cout << std::endl;
   }
 
-  std::cout << democrat_count << " | " << republican_count << std::endl;
+  // std::cout << democrats.count << " | " << republicans.count << std::endl;
+  // display(democrats);
+  overall.count = democrats.count + republicans.count;
 
-  //   int count_all = democrat_count + republican_count;
-  //   for (auto a : democrat_vector) {
-  //     std::cout << (float)a / democrat_count << " ";
-  //   }
-  //   std::cout << std::endl;
-  //   for (auto a : overall_vector) {
-  //     std::cout << (float)a / count_all << " ";
-  //   }
-  //   std::cout << std::endl;
-
-  float p_democrat =
-      (float)(democrat_count / (float)(democrat_count + republican_count));
+  float p_democrat = (float)(democrats.count / (float)(overall.count));
+  float p_republican = (float)republicans.count / (float)(overall.count);
 
   int correct_count = 0;
-
   for (int i = 0; i < testing.size(); ++i) {
     std::string input = testing[i];
 
     std::vector<std::string> parse;
 
-    std::vector<int> testing_vector(VECTOR_SIZE - 1);
+    std::vector<int> testing_vector(VECTOR_SIZE);
     parse.clear();
     parse_one_sample(input, parse);
 
     int real_party = (parse[0] == "democrat");
-    for (int i = 1; i < (VECTOR_SIZE); ++i) {
-      testing_vector[i - 1] += (parse[i] == "y" ? 1 : 0);
-    }
 
-    //   std::vector<int> test = {1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 1,
-    //   1};
-    // std::vector<int> test = {1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1};
-    // democrat,y,y,y,n,n,n,y,y,y,n,y,n,n,n,y,y
-    // republican
-
-    float compute_prod = 1;
-    for (int i = 0; i < democrat_vector.size(); ++i) {
-      float a = democrat_vector[i];
-      float b = testing_vector[i];
-      if (b == 0) {
-        compute_prod *= 1 - ((float)a / democrat_count);
-      } else { // 1
-        compute_prod *= ((float)a / democrat_count);
+    for (int i = 1; i <= (VECTOR_SIZE); ++i) {
+      if (parse[i] == "y") {
+        testing_vector[i - 1] = 0;
+      } else if (parse[i] == "n") {
+        testing_vector[i - 1] = 1;
+      } else if (parse[i] == "?") {
+        testing_vector[i - 1] = 2;
+      } else {
+        throw std::invalid_argument("Testing input is invalid");
       }
     }
 
+    float democrat_prod = 1;
     float republican_prod = 1;
-    for (int i = 0; i < overall_vector.size(); ++i) {
-      float a = overall_vector[i] - democrat_vector[i];
-      float b = testing_vector[i];
-      if (b == 0) {
-        republican_prod *= 1 - ((float)a / republican_count);
-      } else { // 1
-        republican_prod *= ((float)a / republican_count);
-      }
+    for (int i = 0; i < VECTOR_SIZE; ++i) {
+
+      float a = democrats.votes[i][testing_vector[i]];
+      float b = republicans.votes[i][testing_vector[i]];
+      // democrat_prod *= ((float)a / democrats.count);
+      democrat_prod *=
+          (((float)a + LAMDA) /
+           ((float)democrats.count + LAMDA * SAMPLES_LAPLASE)); // laplase
+      republican_prod *=
+          (((float)b + LAMDA) /
+           ((float)republicans.count + LAMDA * SAMPLES_LAPLASE)); // laplase
     }
 
-    compute_prod *= p_democrat;
-    republican_prod *= 1 - p_democrat;
+    democrat_prod *= p_democrat;
+    republican_prod *= p_republican;
 
-    float p_x = compute_prod + republican_prod;
+    float p_x = democrat_prod + republican_prod;
 
-    compute_prod /= p_x;
+    democrat_prod /= p_x;
     republican_prod /= p_x;
 
-    // std::cout << compute_prod << republican_prod << std::endl;
-    if (compute_prod > republican_prod) {
-      // std::cout << "democrat" << ":"
-      //           << (real_party == 1 ? "democrat" : "republicant") <<
-      //           std::endl;
-    }
-    correct_count += ((compute_prod > republican_prod) == real_party);
-
-    // (democrat_count/ (democrat_count + republicant_count)) * Prod i ( thing
-    // x_i for democrat ) / P(x)
+    correct_count += (democrat_prod > republican_prod) == real_party;
   }
+
   std::cout << "Accuracy:" << (float)correct_count / testing.size()
             << std::endl;
 }
